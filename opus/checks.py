@@ -70,27 +70,31 @@ def _shocked(bars: Bars, c: int, factor: float, vol_factor: float) -> Bars:
     return Bars(*out, bars.valid.copy())
 
 
-def _pick_cuts(bars: Bars, n_cuts: int, seed: int) -> list[int]:
+def _pick_cuts(bars: Bars, n_cuts: int, seed: int, full: pd.DataFrame | None = None) -> list[int]:
+    """Cut bars: 2 special closes (end of a UTC day, mid-hour) + half of n_cuts at rows where the
+    full-run weights CHANGE (a rare-event peek shows exactly there) + the rest at random rows."""
     idx = bars.index
     lo = int(idx.searchsorted(max(DEV_START, idx[0] + pd.Timedelta(days=60))))
     hi = len(idx) - 2
     rng = np.random.default_rng(seed)
     cuts = set()
-    # special closes: end of a UTC day, end of a 4h bar, end of an ISO week (Sunday 23:55), mid-hour
-    specials = [
-        idx[(idx.hour == 23) & (idx.minute == 55)],
-        idx[(idx.hour % 4 == 3) & (idx.minute == 55)],
-        idx[(idx.dayofweek == 6) & (idx.hour == 23) & (idx.minute == 55)],
-        idx[(idx.minute == 25)],
-    ]
-    for s in specials:
+    for s in (idx[(idx.hour == 23) & (idx.minute == 55)], idx[idx.minute == 25]):
         s = s[(s >= idx[lo]) & (s <= idx[hi])]
         if len(s):
             cuts.add(int(idx.get_loc(s[int(rng.integers(len(s)))])))
-    while len(cuts) < max(n_cuts, len(cuts)):
+    n_change = (n_cuts + 1) // 2
+    if full is not None and hi > lo:
+        x = full.to_numpy()
+        changed = np.flatnonzero(np.any(x[1:] != x[:-1], axis=1)) + 1
+        changed = changed[(changed >= lo) & (changed <= hi)]
+        if len(changed):
+            for c in rng.choice(changed, size=min(n_change, len(changed)), replace=False):
+                cuts.add(int(c))
+    target = 2 + n_cuts
+    tries = 0
+    while len(cuts) < target and tries < 1000 and hi > lo:
         cuts.add(int(rng.integers(lo, hi)))
-        if len(cuts) >= n_cuts:
-            break
+        tries += 1
     return sorted(cuts)
 
 
@@ -110,7 +114,7 @@ def lookahead_check(make_weights, bars: Bars, n_cuts: int = 6, seed: int = 0, to
     if full is None:
         full = align_weights(make_weights(bars), bars)
     rng = np.random.default_rng(seed + 1)
-    cuts = _pick_cuts(bars, n_cuts, seed)
+    cuts = _pick_cuts(bars, n_cuts, seed, full)
     fails = []
     for c in cuts:
         for mode in ("cut", "random-future", "rally-future", "crash-future"):
@@ -165,6 +169,10 @@ def validate_entry(path, n_cuts: int = 6, write: bool = True) -> dict:
     secs = time.time() - t
     w = align_weights(raw, bars)
     problems = []
+    raw_cols = [raw.name] if isinstance(raw, pd.Series) else list(raw.columns)
+    unknown = [c for c in raw_cols if c not in bars.coins]
+    if unknown:
+        problems.append(f"unknown weight columns {unknown} (must be among {bars.coins})")
     if not np.isfinite(w.to_numpy()).all():
         problems.append("weights contain inf")
     gross = w.abs().sum(axis=1)
