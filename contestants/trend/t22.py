@@ -1,0 +1,10 @@
+from t17 import *
+W=dict(Ns=(10,20,40,80,160),ks=(1.5,2,2.5,3,3.5))
+tr("A","A smooth ss.5",**W)
+tr("A","A smooth ss.25",sscale=0.25,**W)
+tr("A","A smooth ss.0",sscale=0.0,**W)
+tr("AB","AB ss.5",**W)
+tr("AB","AB ss.25",sscale=0.25,**W)
+tr("B","B ss1.0",sscale=1.0,**W)
+tr("B","B ss0.5",**W)
+tr("B","B ss0.0",sscale=0.0,**W)

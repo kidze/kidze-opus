@@ -1,0 +1,2 @@
+strategy_alt2 PLATEAU 81 cells: calmar min/median/mean/max 1.5 3.07 3.0 4.85 | share>2: 0.89 share>3: 0.53
+worst year return over grid: {'2020': 0.18, '2021': 0.95, '2022': 0.03, '2023': 0.12} cells with any negative year: 0

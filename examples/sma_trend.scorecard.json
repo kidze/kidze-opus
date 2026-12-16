@@ -2,16 +2,20 @@
  "name": "example-sma100-btc",
  "file": "examples\\sma_trend.py",
  "description": "Long BTC 1x while the last complete daily close > 100-day SMA of daily closes; flat otherwise.",
- "seconds_per_run": 0.0,
+ "seconds_per_run": 0.1,
  "rebalance": null,
  "pass": true,
  "problems": [],
  "lookahead": {
   "pass": true,
   "cuts": [
-   "2021-01-29 03:25:00+00:00",
-   "2022-01-16 23:55:00+00:00",
-   "2022-07-19 11:55:00+00:00",
+   "2020-01-25 03:30:00+00:00",
+   "2020-09-13 01:30:00+00:00",
+   "2020-10-03 23:55:00+00:00",
+   "2020-10-06 23:55:00+00:00",
+   "2021-09-28 23:55:00+00:00",
+   "2022-07-19 14:25:00+00:00",
+   "2023-04-03 04:20:00+00:00",
    "2023-05-26 23:55:00+00:00"
   ],
   "failures": []

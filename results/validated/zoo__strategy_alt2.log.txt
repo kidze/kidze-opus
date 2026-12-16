@@ -1,0 +1,44 @@
+[zoo-ensemble-37-hedged] make_weights: 2.6s; max gross 1.65; in market 98.7%
+  look-ahead cut at 2020-01-25 03:30:00+00:00: ok
+  look-ahead random-future at 2020-01-25 03:30:00+00:00: ok
+  look-ahead rally-future at 2020-01-25 03:30:00+00:00: ok
+  look-ahead crash-future at 2020-01-25 03:30:00+00:00: ok
+  look-ahead cut at 2020-09-13 01:30:00+00:00: ok
+  look-ahead random-future at 2020-09-13 01:30:00+00:00: ok
+  look-ahead rally-future at 2020-09-13 01:30:00+00:00: ok
+  look-ahead crash-future at 2020-09-13 01:30:00+00:00: ok
+  look-ahead cut at 2021-03-11 23:55:00+00:00: ok
+  look-ahead random-future at 2021-03-11 23:55:00+00:00: ok
+  look-ahead rally-future at 2021-03-11 23:55:00+00:00: ok
+  look-ahead crash-future at 2021-03-11 23:55:00+00:00: ok
+  look-ahead cut at 2021-05-24 23:55:00+00:00: ok
+  look-ahead random-future at 2021-05-24 23:55:00+00:00: ok
+  look-ahead rally-future at 2021-05-24 23:55:00+00:00: ok
+C:\kidze-opus\contestants\zoo\zoolib.py:782: RuntimeWarning: invalid value encountered in divide
+  x = (tp - m) / (0.015 * md)
+  look-ahead crash-future at 2021-05-24 23:55:00+00:00: ok
+  look-ahead cut at 2022-04-18 23:55:00+00:00: ok
+  look-ahead random-future at 2022-04-18 23:55:00+00:00: ok
+  look-ahead rally-future at 2022-04-18 23:55:00+00:00: ok
+  look-ahead crash-future at 2022-04-18 23:55:00+00:00: ok
+  look-ahead cut at 2022-07-19 14:25:00+00:00: ok
+  look-ahead random-future at 2022-07-19 14:25:00+00:00: ok
+  look-ahead rally-future at 2022-07-19 14:25:00+00:00: ok
+  look-ahead crash-future at 2022-07-19 14:25:00+00:00: ok
+  look-ahead cut at 2023-04-03 04:20:00+00:00: ok
+  look-ahead random-future at 2023-04-03 04:20:00+00:00: ok
+  look-ahead rally-future at 2023-04-03 04:20:00+00:00: ok
+  look-ahead crash-future at 2023-04-03 04:20:00+00:00: ok
+  look-ahead cut at 2023-05-26 23:55:00+00:00: ok
+  look-ahead random-future at 2023-05-26 23:55:00+00:00: ok
+  look-ahead rally-future at 2023-05-26 23:55:00+00:00: ok
+  look-ahead crash-future at 2023-05-26 23:55:00+00:00: ok
+
+=== zoo-ensemble-37-hedged : PASS
+dev as submitted     : CAGR +83.6%  maxDD -26.8%  Calmar 3.12  Sharpe 1.79  trades 798 (3.8/wk)  PF 1.88  fees $125,879  funding $153,574
+dev as submitted 2x  : CAGR +74.3%  maxDD -31.4%  Calmar 2.36  Sharpe 1.65  trades 798 (3.8/wk)  PF 1.74  fees $221,740  funding $139,970
+official scale 0.730 (dev max drawdown 20%)
+dev official         : CAGR +58.4%  maxDD -20.0%  Calmar 2.92  Sharpe 1.79  trades 798 (3.8/wk)  PF 1.98  fees $57,642  funding $75,519
+dev official 2x cost : CAGR +52.5%  maxDD -23.7%  Calmar 2.22  Sharpe 1.65  trades 798 (3.8/wk)  PF 1.83  fees $105,390  funding $70,939
+dev official 5m late : CAGR +55.0%  maxDD -21.9%  Calmar 2.51  Sharpe 1.71  trades 799 (3.8/wk)  PF 1.89  fees $54,283  funding $72,591
+per year (official)  : 2020 +115%  2021 +87%  2022 +12%  2023 +40%
