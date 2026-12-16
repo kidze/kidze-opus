@@ -72,8 +72,8 @@ def _period_returns(nav: pd.Series, freq: str) -> pd.Series:
     return out
 
 
-def compute_metrics(r) -> dict:
-    nav = r.nav
+def nav_metrics(nav: pd.Series) -> dict:
+    """Metrics that need only the marked NAV path (also used for multi-sleeve portfolios)."""
     v0, v1 = float(nav.iloc[0]), float(nav.iloc[-1])
     t0, t1 = nav.index[0], nav.index[-1]
     years = (t1 - t0) / YEAR
@@ -89,8 +89,8 @@ def compute_metrics(r) -> dict:
     if under.any():
         t = nav.index.asi8
         u = np.concatenate(([False], under, [False])).astype(np.int8)
-        st = np.flatnonzero(np.diff(u) == 1)      # first under-water row
-        en = np.flatnonzero(np.diff(u) == -1)     # first row back at a peak (may be len)
+        st = np.flatnonzero(np.diff(u) == 1)
+        en = np.flatnonzero(np.diff(u) == -1)
         t_start = t[np.maximum(st - 1, 0)]
         t_end = t[np.minimum(en, len(t) - 1)]
         longest = float(((t_end - t_start) / 86_400e9).max())
@@ -104,12 +104,28 @@ def compute_metrics(r) -> dict:
     sortino = float(dr.mean() / dn * np.sqrt(365)) if dn > 0 else np.nan
     yr = {}
     for y in range(t0.year, t1.year + 1):
-        a = max(t0, pd.Timestamp(f"{y}-01-01", tz="UTC"))
-        b = min(t1, pd.Timestamp(f"{y + 1}-01-01", tz="UTC"))
-        if b > a:
-            va, vb = nav.asof(a), nav.asof(b)
+        a_ = max(t0, pd.Timestamp(f"{y}-01-01", tz="UTC"))
+        b_ = min(t1, pd.Timestamp(f"{y + 1}-01-01", tz="UTC"))
+        if b_ > a_:
+            va, vb = nav.asof(a_), nav.asof(b_)
             yr[str(y)] = float(vb / va - 1) if va > 0 else np.nan
     monthly = _period_returns(nav, "MS")
+    return {
+        "start": str(t0), "end": str(t1), "years": float(years),
+        "final_nav": v1, "total_return": float(total), "cagr": float(cagr), "max_dd": max_dd,
+        "calmar": float(calmar), "sharpe": sharpe, "sortino": sortino,
+        "g1_pass": bool(max_dd > -0.35), "longest_dd_days": float(longest),
+        "worst_month": float(monthly.min()) if len(monthly) else np.nan,
+        "best_month": float(monthly.max()) if len(monthly) else np.nan,
+        "pct_months_up": float((monthly > 0).mean()) if len(monthly) else np.nan,
+        "per_year": yr,
+    }
+
+
+def compute_metrics(r) -> dict:
+    nav = r.nav
+    base = nav_metrics(nav)
+    v0, v1, years = float(nav.iloc[0]), float(nav.iloc[-1]), base["years"]
     ep = _episodes(r)
     n_tr = len(ep)
     gp = float(ep.loc[ep.pnl > 0, "pnl"].sum()) if n_tr else 0.0
@@ -119,14 +135,7 @@ def compute_metrics(r) -> dict:
     funding = float(r.funding_paid.to_numpy().sum())
     in_mkt = (r.positions != 0).any(axis=1)
     recon = (float(ep["pnl"].sum()) if n_tr else 0.0) - (v1 - v0)
-    return {
-        "start": str(t0), "end": str(t1), "years": float(years),
-        "final_nav": v1, "total_return": float(total), "cagr": float(cagr), "max_dd": max_dd,
-        "calmar": float(calmar), "sharpe": sharpe, "sortino": sortino,
-        "g1_pass": bool(max_dd > -0.35), "longest_dd_days": float(longest),
-        "worst_month": float(monthly.min()) if len(monthly) else np.nan,
-        "best_month": float(monthly.max()) if len(monthly) else np.nan,
-        "pct_months_up": float((monthly > 0).mean()) if len(monthly) else np.nan,
+    return {**{k: v for k, v in base.items() if k != "per_year"},
         "n_trades": int(n_tr), "trades_per_week": float(n_tr / (years * 365.25 / 7)),
         "win_rate": float((ep.pnl > 0).mean()) if n_tr else np.nan,
         "profit_factor": float(gp / gl) if gl > 0 else (np.inf if gp > 0 else np.nan),
@@ -138,7 +147,7 @@ def compute_metrics(r) -> dict:
         "time_at_cap": float((r.gross >= 0.95 * r.max_gross).mean()),
         "turnover_per_year": float(traded / nav.mean() / years) if years > 0 else np.nan,
         "fees_paid": fees, "funding_paid": funding, "fee_rate": r.fee_rate,
-        "per_year": yr, "blown": r.counters["blown"], "capped_closes": r.counters["capped_closes"],
+        "per_year": base["per_year"], "blown": r.counters["blown"], "capped_closes": r.counters["capped_closes"],
         "prelisting_weights": r.counters["prelisting_weights"], "deferred_orders": r.counters["deferred_orders"],
         "reconcile_err": float(recon),
     }
