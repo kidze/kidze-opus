@@ -21,3 +21,13 @@ build on old years only, get scored once on years never seen.
 | Freeze | Entries, official sizes and the organizer's portfolio are written to `PICKS.md` and pushed BEFORE the holdout data is copied in. The holdout is read once. No re-picking after it is opened. |
 
 Honest limits: the agents (and I) know roughly how crypto moved after 2023 from training text, like the AIs in the video; they are told not to use it. One holdout of ~3 years is one path; the best of many entries on it is flattered by luck, so the portfolio is chosen on dev only and its holdout number is the one to trust.
+
+## Organizer's portfolio rule (fixed 2026-12-17 ~02:00 local, before any entry was seen)
+1. Candidates = every entry (primary or alternate) that passes my own re-run of `validate_entry.py`.
+2. Keep a candidate only if, at official size on dev: Calmar >= 1.0; positive in at least 3 of 2020-2023;
+   Calmar >= 0.5 at 2x cost; Calmar when filled 5 minutes late >= 70% of its normal dev Calmar; >= 20 trades.
+3. Greedy by dev Calmar: take the next candidate unless its daily returns correlate > 0.7 with one already
+   taken, or its contestant already has 2 sleeves. At most 6 sleeves.
+4. Sleeves get equal starting budgets and are never rebalanced against each other; one constant k scales
+   every sleeve so the fund's dev max drawdown is 20%. k is frozen for the holdout.
+5. If nothing passes, the fund is the single primary entry with the best dev Calmar.
