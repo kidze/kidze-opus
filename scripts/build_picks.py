@@ -52,6 +52,23 @@ def run_parallel(cmds, n=2):
     return out
 
 
+def fingerprint(entry: Path) -> str:
+    """Code that decides an entry's numbers: every .py in its folder + the engine + the validator."""
+    h = hashlib.sha256()
+    files = sorted(entry.parent.glob("*.py")) + sorted((ROOT / "opus").glob("*.py")) + [ROOT / "scripts" / "validate_entry.py"]
+    for f in files:
+        h.update(f.name.encode())
+        h.update(f.read_bytes())
+    h.update(entry.name.encode())
+    return h.hexdigest()
+
+
+def fresh(entry: Path, vdir: Path) -> bool:
+    tag = f"{entry.parent.name}__{entry.stem}"
+    fp = vdir / f"{tag}.fp"
+    return fp.exists() and (vdir / f"{tag}.card.json").exists() and fp.read_text() == fingerprint(entry)
+
+
 def arg(name, default):
     return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
 
@@ -64,22 +81,40 @@ def main():
                      if e.stem in ("strategy_primary", "strategy_alt1", "strategy_alt2"))  # drafts are not entries
     print(f"{len(entries)} entries")
     WDIR.mkdir(parents=True, exist_ok=True)
-    skip_validate = "--skip-validate" in sys.argv
-    if not skip_validate:
-        res = run_parallel([[PY, ROOT / "scripts" / "validate_entry.py", e, 6] for e in entries])
-        (out_root / "results").mkdir(parents=True, exist_ok=True)
-        (out_root / "results" / "validate_log.txt").write_text("\n\n".join(f"### {c[2]} rc={rc}\n{t}" for c, rc, t in res), encoding="utf-8")
-    run_parallel([[PY, ROOT / "scripts" / "entry_worker.py", e, "dev", WDIR] for e in entries])
+    vdir = out_root / "results" / "validated"
+    vdir.mkdir(parents=True, exist_ok=True)
+    only = arg("--validate-only", None)
+    todo = [e for e in entries if (only is None or e.parent.name in only.split(","))]
+    stale = [e for e in todo if not fresh(e, vdir)]
+    print(f"validating {len(stale)} stale of {len(todo)} entries (my own re-run, fingerprinted)")
+    fps = {e: fingerprint(e) for e in stale}
+    res = run_parallel([[PY, ROOT / "scripts" / "validate_entry.py", e, 6] for e in stale], n=3)
+    for c, rc, txt in res:
+        e = Path(c[2])
+        tag = f"{e.parent.name}__{e.stem}"
+        card = e.with_suffix(".scorecard.json")
+        if card.exists():
+            (vdir / f"{tag}.card.json").write_text(card.read_text())
+            (vdir / f"{tag}.fp").write_text(fps[e])
+        (vdir / f"{tag}.log.txt").write_text(txt, encoding="utf-8")
+    if only is not None:
+        return
+    wstale = [e for e in entries if not (WDIR / f"{e.parent.name}__{e.stem}.dev.fp").exists()
+              or (WDIR / f"{e.parent.name}__{e.stem}.dev.fp").read_text() != fingerprint(e)]
+    wfps = {e: fingerprint(e) for e in wstale}
+    run_parallel([[PY, ROOT / "scripts" / "entry_worker.py", e, "dev", WDIR] for e in wstale], n=3)
+    for e in wstale:
+        (WDIR / f"{e.parent.name}__{e.stem}.dev.fp").write_text(wfps[e])
 
     bars = load_dev()
     rows, comps = [], {}
     for e in entries:
-        card_p = e.with_suffix(".scorecard.json")
-        if not card_p.exists():
-            print("no scorecard:", e)
+        tag = f"{e.parent.name}__{e.stem}"
+        card_p = vdir / f"{tag}.card.json"
+        if not card_p.exists() or not fresh(e, vdir):
+            print("no fresh organizer scorecard:", e)
             continue
         card = json.loads(card_p.read_text())
-        tag = f"{e.parent.name}__{e.stem}"
         wp = WDIR / f"{tag}.dev.weights.parquet"
         if not wp.exists():
             print("no weights:", e)
