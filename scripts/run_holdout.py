@@ -24,6 +24,7 @@ from opus.config import DEV_START, FEE_PER_SIDE, FEE_STRESS, FULL_DIR, H  # noqa
 from opus.data import load_full  # noqa: E402
 from opus.engine import backtest  # noqa: E402
 from opus.portfolio import fund_metrics  # noqa: E402
+from opus.risk import intrabar_worst  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_picks import run_parallel  # noqa: E402
@@ -84,6 +85,7 @@ def evaluate(picks, dry):
         s, reb = e["official_scale"], e["rebalance"]
         r_off = backtest(w, bars, start=H, scale=s, rebalance=reb)
         m = r_off.metrics()
+        m["intrabar"] = intrabar_worst(r_off, bars)
         m2 = backtest(w, bars, start=H, scale=s, rebalance=reb, fee=FEE_STRESS).metrics()
         ml = backtest(w.shift(1).fillna(0.0), bars, start=H, scale=s, rebalance=reb).metrics()
         ms = backtest(w, bars, start=H, scale=1.0, rebalance=reb).metrics()
@@ -141,6 +143,11 @@ def write_board(res):
     L = [f"# Holdout leaderboard ({res['H'][:10]} -> {res['T'][:16]} UTC, official size = 20% dev drawdown)", "",
          "| entry | CAGR | max DD | Calmar | -35% gate | trades/wk | dev Calmar | 2x-cost Calmar | 5m-late Calmar | checks | per year |",
          "|---|---|---|---|---|---|---|---|---|---|---|"] + [r[1] for r in rows]
+    L += ["", "Intrabar worst case (every held coin at its adverse wick at once) and gross-cap hits on the holdout:"]
+    for e in sorted(res["entries"], key=lambda e: -e["holdout"]["calmar"]):
+        ib = e["holdout"].get("intrabar", {})
+        L.append(f"- {e['tag']}: intrabar max DD {ib.get('max_dd_intrabar', float('nan')):.1%}"
+                 f"{' (WIPED by a wick)' if ib.get('wiped_intrabar') else ''}; closes at the 5x cap: {e['holdout']['capped_closes']}")
     (OUT / "LEADERBOARD.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 
