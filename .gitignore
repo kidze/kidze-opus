@@ -15,3 +15,4 @@ r2/contestants/**/*.pkl
 r2/contestants/**/*.npy
 r2/results/weights/
 r2/dry/
+r2/results/weights_r1/
