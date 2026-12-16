@@ -9,3 +9,8 @@ contestants/**/*.parquet
 contestants/**/*.pkl
 contestants/**/*.npy
 results/weights/
+r2/sealed/ext_raw/
+r2/contestants/**/*.parquet
+r2/contestants/**/*.pkl
+r2/contestants/**/*.npy
+r2/results/weights/
