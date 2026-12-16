@@ -60,7 +60,8 @@ def main():
     global WDIR
     out_root = Path(arg("--out", str(ROOT)))  # tests write elsewhere; the real freeze writes the repo root
     WDIR = out_root / "results" / "weights"
-    entries = sorted(ROOT.glob(arg("--glob", "contestants/*/strategy_*.py")))
+    entries = sorted(e for e in ROOT.glob(arg("--glob", "contestants/*/strategy_*.py"))
+                     if e.stem in ("strategy_primary", "strategy_alt1", "strategy_alt2"))  # drafts are not entries
     print(f"{len(entries)} entries")
     WDIR.mkdir(parents=True, exist_ok=True)
     skip_validate = "--skip-validate" in sys.argv
