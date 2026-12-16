@@ -5,3 +5,7 @@ __pycache__/
 scratch/
 *.log
 .numba_cache/
+contestants/**/*.parquet
+contestants/**/*.pkl
+contestants/**/*.npy
+results/weights/

@@ -1,0 +1,170 @@
+"""Organizer: freeze the picks on DEV data only (never touches the holdout).
+
+1. re-run validate_entry.py on every contestants/*/strategy_*.py (2 at a time, own processes)
+2. dev weights of every entry (entry_worker.py dev)
+3. apply the pre-registered portfolio rule (SPEC.md) -> fund members, equal budgets, constant k
+4. write picks.json + PICKS.md with a SHA-256 of every .py file in each entry's folder
+"""
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import opus  # noqa: F401,E402
+
+import hashlib  # noqa: E402
+import json  # noqa: E402
+import subprocess  # noqa: E402
+import time  # noqa: E402
+
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+
+from opus.config import FEE_PER_SIDE, FEE_STRESS, TARGET_DEV_DD  # noqa: E402
+from opus.data import load_dev  # noqa: E402
+from opus.engine import backtest  # noqa: E402
+from opus.portfolio import fund_metrics, scale_fund_for_dd  # noqa: E402
+
+PY = sys.executable
+WDIR = ROOT / "results" / "weights"
+DEV_YEARS = ("2020", "2021", "2022", "2023")
+
+
+def folder_hashes(folder: Path) -> dict:
+    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(folder.glob("*.py"))}
+
+
+def run_parallel(cmds, n=2):
+    procs, out = [], []
+    cmds = list(cmds)
+    while cmds or procs:
+        while cmds and len(procs) < n:
+            c = cmds.pop(0)
+            print("RUN", " ".join(str(x) for x in c[1:]), flush=True)
+            procs.append((c, subprocess.Popen([str(x) for x in c], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)))
+        for c, p in list(procs):
+            if p.poll() is not None:
+                txt = p.stdout.read()
+                out.append((c, p.returncode, txt))
+                procs.remove((c, p))
+                print(f"DONE rc={p.returncode} {c[2]}", flush=True)
+        time.sleep(1)
+    return out
+
+
+def arg(name, default):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
+
+
+def main():
+    global WDIR
+    out_root = Path(arg("--out", str(ROOT)))  # tests write elsewhere; the real freeze writes the repo root
+    WDIR = out_root / "results" / "weights"
+    entries = sorted(ROOT.glob(arg("--glob", "contestants/*/strategy_*.py")))
+    print(f"{len(entries)} entries")
+    WDIR.mkdir(parents=True, exist_ok=True)
+    skip_validate = "--skip-validate" in sys.argv
+    if not skip_validate:
+        res = run_parallel([[PY, ROOT / "scripts" / "validate_entry.py", e, 6] for e in entries])
+        (out_root / "results").mkdir(parents=True, exist_ok=True)
+        (out_root / "results" / "validate_log.txt").write_text("\n\n".join(f"### {c[2]} rc={rc}\n{t}" for c, rc, t in res), encoding="utf-8")
+    run_parallel([[PY, ROOT / "scripts" / "entry_worker.py", e, "dev", WDIR] for e in entries])
+
+    bars = load_dev()
+    rows, comps = [], {}
+    for e in entries:
+        card_p = e.with_suffix(".scorecard.json")
+        if not card_p.exists():
+            print("no scorecard:", e)
+            continue
+        card = json.loads(card_p.read_text())
+        tag = f"{e.parent.name}__{e.stem}"
+        wp = WDIR / f"{tag}.dev.weights.parquet"
+        if not wp.exists():
+            print("no weights:", e)
+            continue
+        info = json.loads((WDIR / f"{tag}.dev.json").read_text())
+        w = pd.read_parquet(wp)
+        o, o2, ol = card["dev_official"], card["dev_official_2x_cost"], card["dev_official_filled_5min_late"]
+        yrs_up = sum(1 for y in DEV_YEARS if o["per_year"].get(y, -1) > 0)
+        ok = {
+            "valid": card["pass"],
+            "calmar>=1": o["calmar"] >= 1.0,
+            "3of4years": yrs_up >= 3,
+            "2x>=0.5": o2["calmar"] >= 0.5,
+            "late>=70%": ol["calmar"] >= 0.7 * o["calmar"],
+            "trades>=20": o["n_trades"] >= 20,
+        }
+        nav = backtest(w, bars, scale=card["official_scale"], rebalance=info["rebalance"]).nav
+        daily = nav.resample("1D", closed="right", label="right").last().pct_change().dropna()
+        comps[tag] = {"name": tag, "weights": w, "scale": card["official_scale"], "rebalance": info["rebalance"],
+                      "daily": daily, "contestant": e.parent.name}
+        rows.append({"tag": tag, "contestant": e.parent.name, "entry": e.stem, "name": card["name"],
+                     "description": card["description"], "rebalance": info["rebalance"],
+                     "official_scale": card["official_scale"], "pass_all": all(ok.values()), "checks": ok,
+                     "dev": o, "dev_2x": o2, "dev_late": ol, "dev_as_submitted": card["dev_as_submitted"],
+                     "years_up": yrs_up, "hashes": folder_hashes(e.parent), "file": str(e.relative_to(ROOT)),
+                     "seconds_per_run": card.get("seconds_per_run")})
+    df = pd.DataFrame(rows).sort_values("tag")
+    cands = sorted([r for r in rows if r["pass_all"]], key=lambda r: -r["dev"]["calmar"])
+    chosen = []
+    for r in cands:
+        if len(chosen) >= 6:
+            break
+        if sum(1 for c in chosen if c["contestant"] == r["contestant"]) >= 2:
+            continue
+        corr = [float(comps[r["tag"]]["daily"].corr(comps[c["tag"]]["daily"])) for c in chosen]
+        if any(x > 0.7 for x in corr):
+            continue
+        chosen.append(r)
+    fallback = False
+    if not chosen:
+        fallback = True
+        prim = [r for r in rows if r["entry"] == "strategy_primary" and r["checks"]["valid"]]
+        chosen = sorted(prim, key=lambda r: -r["dev"]["calmar"])[:1]
+    members = [dict(comps[r["tag"]], alloc=1.0 / len(chosen)) for r in chosen]
+    k = scale_fund_for_dd(members, bars, target=TARGET_DEV_DD)
+    fm, fnav = fund_metrics(members, bars, k)
+    fm2, _ = fund_metrics(members, bars, k, fee=FEE_STRESS)
+    tags = [r["tag"] for r in rows]
+    corr = pd.DataFrame({t: comps[t]["daily"] for t in tags}).corr().round(2)
+    picks = {
+        "frozen_at_local": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "rule": "SPEC.md 'Organizer's portfolio rule'",
+        "entries": [{k_: v for k_, v in r.items()} for r in rows],
+        "fund": {"members": [r["tag"] for r in chosen], "alloc": 1.0 / len(chosen), "k": k, "fallback": fallback,
+                 "dev": fm, "dev_2x": fm2},
+        "dev_corr": corr.to_dict(),
+    }
+    (out_root / "picks.json").write_text(json.dumps(picks, indent=1, default=str))
+    write_md(picks, df, out_root)
+    print(f"fund members {picks['fund']['members']} k={k:.3f} dev CAGR {fm['cagr']:+.1%} DD {fm['max_dd']:.1%} Calmar {fm['calmar']:.2f}")
+
+
+def pct(x):
+    return f"{x:+.1%}" if isinstance(x, (int, float)) and np.isfinite(x) else "n/a"
+
+
+def write_md(p, df, out_root):
+    L = ["# PICKS (frozen on dev data; the holdout is opened only after this file is pushed)", "",
+         f"Frozen {p['frozen_at_local']} local. Rule: {p['rule']}. Official size = dev max drawdown 20%.", "",
+         "| entry | name | dev CAGR | dev maxDD | dev Calmar | 2x-cost Calmar | 5m-late Calmar | trades/wk | yrs up | passes rule |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
+    for r in sorted(p["entries"], key=lambda r: -r["dev"]["calmar"]):
+        d = r["dev"]
+        L.append(f"| {r['tag']} | {r['name']} | {pct(d['cagr'])} | {d['max_dd']:.1%} | {d['calmar']:.2f} | "
+                 f"{r['dev_2x']['calmar']:.2f} | {r['dev_late']['calmar']:.2f} | {d['trades_per_week']:.1f} | "
+                 f"{r['years_up']}/4 | {'yes' if r['pass_all'] else 'no: ' + ', '.join(k for k, v in r['checks'].items() if not v)} |")
+    f = p["fund"]
+    L += ["", "## Organizer's fund (pre-registered rule)", "",
+          f"Members (equal budgets {f['alloc']:.3f}, k = {f['k']:.4f}{', FALLBACK' if f['fallback'] else ''}): "
+          + ", ".join(f["members"]), "",
+          f"Dev: CAGR {pct(f['dev']['cagr'])}, max DD {f['dev']['max_dd']:.1%}, Calmar {f['dev']['calmar']:.2f}, "
+          f"Sharpe {f['dev']['sharpe']:.2f}; at 2x cost Calmar {f['dev_2x']['calmar']:.2f}.", "",
+          "Per year (dev): " + ", ".join(f"{y} {pct(v)}" for y, v in f["dev"]["per_year"].items()), "",
+          "Every .py file in each entry's folder is hashed in picks.json; run_holdout.py refuses changed files."]
+    (out_root / "PICKS.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

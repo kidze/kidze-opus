@@ -15,8 +15,11 @@ which = sys.argv[1]
 if which == "dev":
     man = prepare(DEV_DIR, H)
 elif which == "full":
-    if not (ROOT / "PICKS.md").exists():
-        sys.exit("refusing: PICKS.md does not exist (freeze the picks first)")
+    import subprocess
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    if git("status", "--porcelain", "PICKS.md", "picks.json") or not git("log", "-1", "--format=%H", "--", "PICKS.md"):
+        sys.exit("refusing: PICKS.md and picks.json must exist and be committed (freeze the picks first)")
     man = prepare(FULL_DIR, None)
 else:
     sys.exit("usage: prepare_data.py dev|full")
