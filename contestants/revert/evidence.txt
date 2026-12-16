@@ -1,0 +1,72 @@
+===== strategy_primary scale 0.402
+1x cagr=79.0% dd=-20.0% calmar=3.95 tr/wk=2.03 n=423 win=0.78 avgret=517bp pf=5.46 expo=0.03 2020:48% 2021:251% 2022:44% 2023:37%
+2x cost cagr=72.2% dd=-20.0% calmar=3.60 tr/wk=2.03 n=423 win=0.76 avgret=485bp pf=4.81 expo=0.03 2020:42% 2021:233% 2022:38% 2023:34%
+5m late cagr=57.5% dd=-21.5% calmar=2.67 tr/wk=2.03 n=423 win=0.73 avgret=419bp pf=3.69 expo=0.03 2020:39% 2021:189% 2022:28% 2023:19%
+2x cost + 5m late cagr=51.5% dd=-21.9% calmar=2.35 tr/wk=2.03 n=423 win=0.70 avgret=388bp pf=3.26 expo=0.03 2020:34% 2021:174% 2022:23% 2023:17%
+15m late cagr=45.8% dd=-17.7% calmar=2.58 tr/wk=2.03 n=423 win=0.66 avgret=386bp pf=3.32 expo=0.03 2020:25% 2021:165% 2022:21% 2023:12%
+coin sol alone cagr=21.5% dd=-5.6% calmar=3.85 tr/wk=0.56 n=117 win=0.75 avgret=573bp pf=7.92 expo=0.01 2020:10% 2021:51% 2022:19% 2023:10%
+coin xrp alone cagr=13.4% dd=-8.7% calmar=1.53 tr/wk=0.51 n=107 win=0.81 avgret=390bp pf=4.66 expo=0.01 2020:15% 2021:20% 2022:8% 2023:11%
+coin ada alone cagr=15.7% dd=-10.8% calmar=1.46 tr/wk=0.49 n=102 win=0.83 avgret=505bp pf=6.95 expo=0.01 2020:16% 2021:33% 2022:9% 2023:7%
+coin doge alone cagr=15.9% dd=-7.2% calmar=2.20 tr/wk=0.46 n=97 win=0.72 avgret=680bp pf=5.09 expo=0.01 2020:1% 2021:61% 2022:4% 2023:6%
+half 2020-01 cagr=31.9% dd=-18.3% calmar=1.74 tr/wk=1.35 n=35 win=0.89 avgret=246bp pf=3.69 expo=0.02 2020:15%
+half 2020-07 cagr=65.0% dd=-5.9% calmar=11.09 tr/wk=2.51 n=66 win=0.76 avgret=363bp pf=8.69 expo=0.04 2020:29%
+half 2021-01 cagr=682.2% dd=-19.1% calmar=35.78 tr/wk=4.52 n=117 win=0.81 avgret=1088bp pf=9.26 expo=0.07 2021:177%
+half 2021-07 cagr=60.2% dd=-20.0% calmar=3.01 tr/wk=1.86 n=49 win=0.73 avgret=320bp pf=4.78 expo=0.03 2021:27%
+half 2022-01 cagr=97.4% dd=-12.7% calmar=7.66 tr/wk=2.20 n=57 win=0.79 avgret=474bp pf=7.29 expo=0.03 2022:40%
+half 2022-07 cagr=5.6% dd=-13.7% calmar=0.41 tr/wk=1.33 n=35 win=0.57 avgret=-5bp pf=1.26 expo=0.02 2022:3%
+half 2023-01 cagr=23.9% dd=-5.0% calmar=4.81 tr/wk=1.51 n=39 win=0.77 avgret=173bp pf=4.33 expo=0.02 2023:11%
+half 2023-07 cagr=52.2% dd=-1.9% calmar=27.99 tr/wk=0.95 n=25 win=0.92 avgret=379bp pf=892.79 expo=0.01 2023:24%
+PLATEAU 81 cells: calmar min/median/mean/max 1.92 2.73 2.75 3.95 | share>2: 0.95 share>3: 0.31
+worst year return over grid: {'2020': 0.18, '2021': 0.9, '2022': -0.01, '2023': 0.18} cells with any negative year: 2
+thr    3.5   4.0   4.5
+mean  2.69  2.80  2.78
+min   1.93  1.98  1.92
+max   3.77  3.95  3.79
+dm    0.75  1.00  1.25
+mean  2.71  2.89  2.66
+min   2.00  2.09  1.92
+max   3.59  3.95  3.40
+tm    0.67  1.00  1.50
+mean  2.32  3.20  2.74
+min   1.92  2.61  2.22
+max   2.92  3.95  3.77
+sw    1008  2016  4032
+mean  2.50  2.93  2.84
+min   1.92  2.13  2.00
+max   3.56  3.95  3.77
+===== strategy_alt1 scale 0.349
+1x cagr=47.2% dd=-20.0% calmar=2.36 tr/wk=2.76 n=576 win=0.71 avgret=270bp pf=3.00 expo=0.02 2020:38% 2021:121% 2022:14% 2023:35%
+2x cost cagr=40.5% dd=-20.0% calmar=2.03 tr/wk=2.76 n=576 win=0.68 avgret=241bp pf=2.59 expo=0.02 2020:32% 2021:108% 2022:9% 2023:31%
+5m late cagr=31.6% dd=-21.0% calmar=1.50 tr/wk=2.76 n=576 win=0.66 avgret=224bp pf=2.13 expo=0.02 2020:33% 2021:93% 2022:1% 2023:15%
+2x cost + 5m late cagr=25.6% dd=-21.9% calmar=1.17 tr/wk=2.76 n=576 win=0.63 avgret=195bp pf=1.86 expo=0.02 2020:28% 2021:82% 2022:-4% 2023:11%
+15m late cagr=20.2% dd=-19.4% calmar=1.04 tr/wk=2.76 n=576 win=0.58 avgret=175bp pf=1.77 expo=0.02 2020:19% 2021:69% 2022:1% 2023:3%
+coin sol alone cagr=9.6% dd=-6.6% calmar=1.46 tr/wk=0.69 n=144 win=0.67 avgret=262bp pf=3.64 expo=0.01 2020:5% 2021:29% 2022:-1% 2023:8%
+coin xrp alone cagr=9.8% dd=-8.7% calmar=1.12 tr/wk=0.72 n=150 win=0.73 avgret=237bp pf=2.61 expo=0.01 2020:13% 2021:9% 2022:8% 2023:10%
+coin ada alone cagr=10.4% dd=-6.1% calmar=1.71 tr/wk=0.63 n=132 win=0.76 avgret=233bp pf=3.76 expo=0.01 2020:16% 2021:15% 2022:3% 2023:8%
+coin doge alone cagr=11.7% dd=-6.3% calmar=1.85 tr/wk=0.72 n=150 win=0.69 avgret=350bp pf=3.00 expo=0.01 2020:2% 2021:39% 2022:3% 2023:6%
+half 2020-01 cagr=26.6% dd=-7.8% calmar=3.43 tr/wk=1.62 n=42 win=0.83 avgret=256bp pf=2.77 expo=0.02 2020:12%
+half 2020-07 cagr=49.8% dd=-5.7% calmar=8.75 tr/wk=3.31 n=87 win=0.76 avgret=213bp pf=3.70 expo=0.03 2020:23%
+half 2021-01 cagr=263.8% dd=-18.6% calmar=14.16 tr/wk=5.96 n=154 win=0.76 avgret=608bp pf=4.08 expo=0.05 2021:90%
+half 2021-07 cagr=35.2% dd=-20.0% calmar=1.76 tr/wk=2.51 n=66 win=0.67 avgret=165bp pf=2.17 expo=0.02 2021:16%
+half 2022-01 cagr=39.8% dd=-8.7% calmar=4.60 tr/wk=2.78 n=72 win=0.60 avgret=175bp pf=2.73 expo=0.02 2022:18%
+half 2022-07 cagr=-6.8% dd=-11.5% calmar=-0.59 tr/wk=2.32 n=61 win=0.57 avgret=-91bp pf=0.72 expo=0.02 2022:-3%
+half 2023-01 cagr=15.5% dd=-4.0% calmar=3.89 tr/wk=2.09 n=54 win=0.69 avgret=67bp pf=3.17 expo=0.02 2023:7%
+half 2023-07 cagr=58.6% dd=-2.4% calmar=24.80 tr/wk=1.52 n=40 win=0.82 avgret=278bp pf=32.97 expo=0.01 2023:26%
+===== strategy_alt2 scale 0.557
+1x cagr=73.0% dd=-20.0% calmar=3.65 tr/wk=0.71 n=149 win=0.83 avgret=927bp pf=14.92 expo=0.01 2020:40% 2021:264% 2022:46% 2023:21%
+2x cost cagr=69.9% dd=-20.1% calmar=3.49 tr/wk=0.71 n=149 win=0.82 avgret=898bp pf=13.16 expo=0.01 2020:38% 2021:254% 2022:43% 2023:19%
+5m late cagr=49.5% dd=-22.2% calmar=2.23 tr/wk=0.71 n=149 win=0.78 avgret=710bp pf=8.37 expo=0.01 2020:43% 2021:149% 2022:28% 2023:9%
+2x cost + 5m late cagr=46.8% dd=-22.4% calmar=2.09 tr/wk=0.71 n=149 win=0.77 avgret=682bp pf=7.33 expo=0.01 2020:41% 2021:142% 2022:26% 2023:8%
+15m late cagr=39.0% dd=-18.4% calmar=2.12 tr/wk=0.71 n=149 win=0.71 avgret=610bp pf=6.22 expo=0.01 2020:26% 2021:150% 2022:16% 2023:2%
+coin sol alone cagr=19.7% dd=-4.2% calmar=4.72 tr/wk=0.20 n=42 win=0.86 avgret=1041bp pf=59.39 expo=0.01 2020:8% 2021:41% 2022:24% 2023:8%
+coin xrp alone cagr=16.2% dd=-9.0% calmar=1.81 tr/wk=0.21 n=43 win=0.84 avgret=845bp pf=17.32 expo=0.01 2020:17% 2021:35% 2022:9% 2023:6%
+coin ada alone cagr=17.6% dd=-10.0% calmar=1.76 tr/wk=0.15 n=32 win=0.91 avgret=1102bp pf=16.10 expo=0.00 2020:12% 2021:57% 2022:7% 2023:1%
+coin doge alone cagr=13.2% dd=-7.9% calmar=1.66 tr/wk=0.15 n=32 win=0.72 avgret=1042bp pf=9.95 expo=0.00 2020:0% 2021:53% 2022:2% 2023:5%
+half 2020-01 cagr=35.4% dd=-15.1% calmar=2.34 tr/wk=0.42 n=11 win=0.91 avgret=751bp pf=12.13 expo=0.01 2020:16%
+half 2020-07 cagr=45.1% dd=-3.9% calmar=11.53 tr/wk=0.76 n=20 win=0.85 avgret=904bp pf=28.22 expo=0.02 2020:21%
+half 2021-01 cagr=521.5% dd=-18.8% calmar=27.72 tr/wk=1.35 n=35 win=0.91 avgret=1945bp pf=17.33 expo=0.03 2021:147%
+half 2021-07 cagr=115.0% dd=-20.0% calmar=5.76 tr/wk=0.91 n=24 win=0.92 avgret=842bp pf=140.46 expo=0.01 2021:47%
+half 2022-01 cagr=57.9% dd=-12.9% calmar=4.49 tr/wk=1.01 n=26 win=0.73 avgret=377bp pf=16.42 expo=0.02 2022:25%
+half 2022-07 cagr=34.5% dd=-6.0% calmar=5.78 tr/wk=0.53 n=14 win=0.71 avgret=561bp pf=14.35 expo=0.01 2022:16%
+half 2023-01 cagr=7.8% dd=-7.0% calmar=1.12 tr/wk=0.39 n=10 win=0.70 avgret=125bp pf=2.24 expo=0.01 2023:4%
+half 2023-07 cagr=34.7% dd=-2.8% calmar=12.23 tr/wk=0.34 n=9 win=0.78 avgret=502bp pf=58.48 expo=0.00 2023:16%

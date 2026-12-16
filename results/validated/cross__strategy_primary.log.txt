@@ -1,0 +1,42 @@
+[cross-ratio-trend] make_weights: 0.7s; max gross 2.50; in market 90.5%
+  look-ahead cut at 2020-01-25 03:30:00+00:00: ok
+  look-ahead random-future at 2020-01-25 03:30:00+00:00: ok
+  look-ahead rally-future at 2020-01-25 03:30:00+00:00: ok
+  look-ahead crash-future at 2020-01-25 03:30:00+00:00: ok
+  look-ahead cut at 2020-09-13 01:30:00+00:00: ok
+  look-ahead random-future at 2020-09-13 01:30:00+00:00: ok
+  look-ahead rally-future at 2020-09-13 01:30:00+00:00: ok
+  look-ahead crash-future at 2020-09-13 01:30:00+00:00: ok
+  look-ahead cut at 2021-02-23 11:55:00+00:00: ok
+  look-ahead random-future at 2021-02-23 11:55:00+00:00: ok
+  look-ahead rally-future at 2021-02-23 11:55:00+00:00: ok
+  look-ahead crash-future at 2021-02-23 11:55:00+00:00: ok
+  look-ahead cut at 2021-04-18 23:55:00+00:00: ok
+  look-ahead random-future at 2021-04-18 23:55:00+00:00: ok
+  look-ahead rally-future at 2021-04-18 23:55:00+00:00: ok
+  look-ahead crash-future at 2021-04-18 23:55:00+00:00: ok
+  look-ahead cut at 2022-02-02 11:55:00+00:00: ok
+  look-ahead random-future at 2022-02-02 11:55:00+00:00: ok
+  look-ahead rally-future at 2022-02-02 11:55:00+00:00: ok
+  look-ahead crash-future at 2022-02-02 11:55:00+00:00: ok
+  look-ahead cut at 2022-07-19 14:25:00+00:00: ok
+  look-ahead random-future at 2022-07-19 14:25:00+00:00: ok
+  look-ahead rally-future at 2022-07-19 14:25:00+00:00: ok
+  look-ahead crash-future at 2022-07-19 14:25:00+00:00: ok
+  look-ahead cut at 2023-04-03 04:20:00+00:00: ok
+  look-ahead random-future at 2023-04-03 04:20:00+00:00: ok
+  look-ahead rally-future at 2023-04-03 04:20:00+00:00: ok
+  look-ahead crash-future at 2023-04-03 04:20:00+00:00: ok
+  look-ahead cut at 2023-05-26 23:55:00+00:00: ok
+  look-ahead random-future at 2023-05-26 23:55:00+00:00: ok
+  look-ahead rally-future at 2023-05-26 23:55:00+00:00: ok
+  look-ahead crash-future at 2023-05-26 23:55:00+00:00: ok
+
+=== cross-ratio-trend : PASS
+dev as submitted     : CAGR +99.6%  maxDD -31.5%  Calmar 3.16  Sharpe 1.74  trades 460 (2.2/wk)  PF 1.27  fees $353,515  funding $170,317
+dev as submitted 2x  : CAGR +84.2%  maxDD -33.2%  Calmar 2.53  Sharpe 1.56  trades 460 (2.2/wk)  PF 1.22  fees $575,698  funding $138,334
+official scale 0.622 (dev max drawdown 20%)
+dev official         : CAGR +57.2%  maxDD -20.0%  Calmar 2.86  Sharpe 1.74  trades 460 (2.2/wk)  PF 1.36  fees $89,006  funding $43,156
+dev official 2x cost : CAGR +49.6%  maxDD -21.2%  Calmar 2.34  Sharpe 1.57  trades 460 (2.2/wk)  PF 1.31  fees $157,718  funding $38,255
+dev official 5m late : CAGR +57.6%  maxDD -19.9%  Calmar 2.89  Sharpe 1.75  trades 460 (2.2/wk)  PF 1.36  fees $95,196  funding $43,636
+per year (official)  : 2020 +85%  2021 +200%  2022 +16%  2023 -5%
