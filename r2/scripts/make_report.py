@@ -138,6 +138,9 @@ size_rows += [size_row(esc(e["name"]), who(e), e["sizes"]) for e in top_entries]
 
 # ---------------------------------------------------------------- positions at T
 pos_cols = [(fund_name, fund["positions_at_T_start_shares"])] + [(e["name"], e["positions_at_T"]) for e in top_entries]
+pick_r1 = [e for e in r1 if e["tag"] == explain.get("PICK_R1")]
+if pick_r1:   # the round-1 entry the organizer recommends, at its round-1 official size
+    pos_cols.append((pick_r1[0]["name"] + " (round 1)", pick_r1[0]["positions_at_T"]))
 pos_head = "".join(f'<th class="n">{esc(n)}</th>' for n, _ in pos_cols)
 pos_rows = []
 for c in COINS:
@@ -206,7 +209,7 @@ n = len(fund["members"])
 fund_card = (f'<article class="card fundcard"><h3>{fund_name}</h3><p class="meta">{n} sleeve{"s" if n != 1 else ""}, equal budgets, never rebalanced, '
              f'one size constant fixed on 2020-25</p><p>{esc(fx.get("how", ", ".join(fund["members"])))}</p>'
              + (f'<p class="why">{esc(fx["why"])}</p>' if fx.get("why") else "") + "</article>")
-for key in ("LOST", "NOTE"):
+for key in ("NOTE", "LOST"):
     lx = explain.get(key)
     if lx:
         fund_card += (f'<article class="card"><h3>{esc(lx["title"])}</h3><p>{esc(lx["how"])}</p>'
