@@ -1,0 +1,186 @@
+{
+ "name": "leaky-shift",
+ "file": "examples\\leaky_shift.py",
+ "description": "Long BTC when the NEXT 5m close is higher (reads one bar of the future).",
+ "seconds_per_run": 0.0,
+ "rebalance": null,
+ "pass": false,
+ "problems": [
+  "LOOK-AHEAD: weights change when future data changes"
+ ],
+ "lookahead": {
+  "pass": false,
+  "cuts": [
+   "2021-01-29 03:25:00+00:00",
+   "2022-01-16 23:55:00+00:00",
+   "2022-07-19 11:55:00+00:00",
+   "2023-05-26 23:55:00+00:00"
+  ],
+  "failures": [
+   {
+    "check": "cut at 2021-01-29 03:25:00+00:00",
+    "time": "2021-01-29 03:25:00+00:00",
+    "coin": "btc",
+    "full_run": -0.5,
+    "cut_run": 0.0
+   },
+   {
+    "check": "randomized-future at 2021-01-29 03:25:00+00:00",
+    "time": "2021-01-29 03:25:00+00:00",
+    "coin": "btc",
+    "full_run": -0.5,
+    "cut_run": 0.5
+   },
+   {
+    "check": "cut at 2022-01-16 23:55:00+00:00",
+    "time": "2022-01-16 23:55:00+00:00",
+    "coin": "btc",
+    "full_run": 0.5,
+    "cut_run": 0.0
+   },
+   {
+    "check": "randomized-future at 2022-01-16 23:55:00+00:00",
+    "time": "2022-01-16 23:55:00+00:00",
+    "coin": "btc",
+    "full_run": 0.5,
+    "cut_run": -0.5
+   },
+   {
+    "check": "cut at 2022-07-19 11:55:00+00:00",
+    "time": "2022-07-19 11:55:00+00:00",
+    "coin": "btc",
+    "full_run": 0.5,
+    "cut_run": 0.0
+   },
+   {
+    "check": "randomized-future at 2022-07-19 11:55:00+00:00",
+    "time": "2022-07-19 11:55:00+00:00",
+    "coin": "btc",
+    "full_run": 0.5,
+    "cut_run": -0.5
+   },
+   {
+    "check": "cut at 2023-05-26 23:55:00+00:00",
+    "time": "2023-05-26 23:55:00+00:00",
+    "coin": "btc",
+    "full_run": -0.5,
+    "cut_run": 0.0
+   }
+  ]
+ },
+ "max_gross_target": 0.5,
+ "time_in_market": 0.9980206007410624,
+ "dev_as_submitted": {
+  "cagr": 291472.6881316947,
+  "max_dd": -0.9999999084013231,
+  "calmar": 291472.7148302097,
+  "sharpe": 4.426317740501932,
+  "total_return": 7.217676705098569e+21,
+  "n_trades": 221790,
+  "trades_per_week": 1062.6488706365503,
+  "win_rate": 0.3782226430407142,
+  "profit_factor": 1.0000000196679222,
+  "avg_hold_hours": 0.15779641402527916,
+  "exposure": 0.9981082211575024,
+  "avg_gross": 0.4989781232867053,
+  "turnover_per_year": 55123.344620266646,
+  "fees_paid": 9.149751688983583e+34,
+  "funding_paid": -7.999394641173999e+30,
+  "worst_month": -0.9127476001169355,
+  "pct_months_up": 0.625,
+  "longest_dd_days": 0.4570625,
+  "long_share": 0.4999549123044321,
+  "g1_pass": false,
+  "per_year": {
+   "2020": 62311.15198243166,
+   "2021": 3.591995044685741e+18,
+   "2022": 17627.550936718253,
+   "2023": -0.9999981707530845
+  }
+ },
+ "dev_as_submitted_2x_cost": {
+  "cagr": -1.0,
+  "max_dd": -1.0,
+  "calmar": -1.0,
+  "sharpe": -11.750351063028866,
+  "total_return": -1.0,
+  "n_trades": 221790,
+  "trades_per_week": 1062.6488706365503,
+  "win_rate": 0.0247756887145498,
+  "profit_factor": 0.15878809636209656,
+  "avg_hold_hours": 0.15779641402527916,
+  "exposure": 0.9981082211575024,
+  "avg_gross": 0.4994771082729735,
+  "turnover_per_year": 56501.614384783,
+  "fees_paid": 203826.8324650778,
+  "funding_paid": -11.998005292006397,
+  "worst_month": -0.999191662281621,
+  "pct_months_up": 0.08333333333333333,
+  "longest_dd_days": 1.461,
+  "long_share": 0.4999549123044321,
+  "g1_pass": false,
+  "per_year": {
+   "2020": -1.0,
+   "2021": -0.9999949138645032,
+   "2022": -1.0,
+   "2023": -1.0
+  }
+ },
+ "official_scale": 0.0138092041015625,
+ "dev_official": {
+  "cagr": 0.19121430345767054,
+  "max_dd": -0.20001402274382873,
+  "calmar": 0.9560044882581629,
+  "sharpe": 5.335287271941943,
+  "total_return": 1.0135369246429273,
+  "n_trades": 221790,
+  "trades_per_week": 1062.6488706365503,
+  "win_rate": 0.3782226430407142,
+  "profit_factor": 1.4946599065857946,
+  "avg_hold_hours": 0.15779641402527916,
+  "exposure": 0.9981082211575024,
+  "avg_gross": 0.006891659849702492,
+  "turnover_per_year": 764.7921634054808,
+  "fees_paid": 567272.0193772098,
+  "funding_paid": -29.637339166751026,
+  "worst_month": -0.033082354898740784,
+  "pct_months_up": 0.625,
+  "longest_dd_days": 0.41032291666666665,
+  "long_share": 0.4999549123044321,
+  "g1_pass": true,
+  "per_year": {
+   "2020": 0.16642553712732644,
+   "2021": 0.8074635035179876,
+   "2022": 0.1455825303787901,
+   "2023": -0.1663060307167824
+  }
+ },
+ "dev_official_2x_cost": {
+  "cagr": -0.4460771970522458,
+  "max_dd": -0.9058557951217797,
+  "calmar": -0.4924373166838072,
+  "sharpe": -17.764702742335885,
+  "total_return": -0.9058550616820754,
+  "n_trades": 221790,
+  "trades_per_week": 1062.6488706365503,
+  "win_rate": 0.16245096713106993,
+  "profit_factor": 0.3722175775476038,
+  "avg_hold_hours": 0.15779641402527916,
+  "exposure": 0.9981082211575024,
+  "avg_gross": 0.006891754859227353,
+  "turnover_per_year": 768.7414982520214,
+  "fees_paid": 277771.2382990396,
+  "funding_paid": -10.403832496312223,
+  "worst_month": -0.09348395391106723,
+  "pct_months_up": 0.08333333333333333,
+  "longest_dd_days": 1.461,
+  "long_share": 0.4999549123044321,
+  "g1_pass": false,
+  "per_year": {
+   "2020": -0.46409401007101025,
+   "2021": -0.15307652022408957,
+   "2022": -0.4646331960167984,
+   "2023": -0.6125525990346002
+  }
+ }
+}

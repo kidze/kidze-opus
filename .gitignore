@@ -1,0 +1,7 @@
+.venv/
+data/
+__pycache__/
+*.pyc
+scratch/
+*.log
+.numba_cache/
