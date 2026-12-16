@@ -85,9 +85,9 @@ for kind, cal, e in board:
         cls = "row-bench"
     gate = '<span class="pill good">pass</span>' if h["g1_pass"] else '<span class="pill bad">fail</span>'
     rows_html.append(
-        f'<tr class="{cls}"><td>{pl}</td><td class="lab">{label}</td>'
+        f'<tr class="{cls}"><td>{pl}</td><td class="lab">{label}</td><td class="n cal">{num(h["calmar"])}</td>'
         f'<td class="n">{pct(h["cagr"])}</td><td class="n">{pct(h["max_dd"], sign=False)}</td>'
-        f'<td class="n cal">{num(h["calmar"])}</td><td>{gate}</td><td class="n">{tpw}</td>'
+        f'<td>{gate}</td><td class="n">{tpw}</td>'
         f'<td class="n dim">{devc}</td><td class="n">{pct(h["total_return"], 0)}</td></tr>')
 
 dq = [e for e in entries if not ok(e)]
@@ -111,14 +111,22 @@ def heat_cell(v, dev):
 H_YEAR = res["H"][:4]
 yr_head = "".join(f'<th class="n{" devy" if y < H_YEAR else ""}">{y}{"<br><small>dev</small>" if y < H_YEAR else "<br><small>unseen</small>"}</th>' for y in years)
 yr_rows = []
-for name, per in ([("Opus fund", fund["continuous"]["per_year"])]
+# the fund's sleeves are never rebalanced, so its unseen years come from the 2024 fresh start (as on the leaderboard);
+# a single account is scale-free, so the entries' continuous per-year numbers equal their fresh-start ones
+fund_years = {y: v for y, v in fund["continuous"]["per_year"].items() if y < H_YEAR}
+fund_years.update(fund["holdout"]["per_year"])
+for name, per in ([("Opus fund", fund_years)]
                   + [(e["name"], e["continuous"]["per_year"]) for e in valid]
                   + [(n, b["continuous"]["per_year"]) for n, b in bench.items()]):
     yr_rows.append(f'<tr><td class="lab"><span class="nm">{esc(name)}</span></td>' + "".join(heat_cell(per.get(y), y < H_YEAR) for y in years) + "</tr>")
 
 # ---------------------------------------------------------------- explanations
 cards = []
-for e in [fund_like for fund_like in valid[:3]]:
+best_per_contestant = []                      # one card per idea: the best entry of each of the top 3 contestants
+for e in valid:
+    if e["contestant"] not in {b["contestant"] for b in best_per_contestant}:
+        best_per_contestant.append(e)
+for e in best_per_contestant[:3]:
     x = explain.get(e["tag"], {})
     h = e["holdout"]
     cards.append(
@@ -130,6 +138,10 @@ fx = explain.get("FUND", {})
 fund_card = (f'<article class="card fundcard"><h3>Opus fund</h3><p class="meta">{len(fund["members"])} sleeve{"s" if len(fund["members"]) != 1 else ""}, equal budgets, never rebalanced, '
              f'one size constant fixed on 2020-23</p><p>{esc(fx.get("how", ", ".join(fund["members"])))}</p>'
              + (f'<p class="why">{esc(fx["why"])}</p>' if fx.get("why") else "") + "</article>")
+lx = explain.get("LOST")
+if lx:
+    fund_card += (f'<article class="card"><h3>{esc(lx["title"])}</h3><p>{esc(lx["how"])}</p>'
+                  + (f'<p class="why">{esc(lx["why"])}</p>' if lx.get("why") else "") + "</article>")
 
 
 # ---------------------------------------------------------------- chart data

@@ -1,0 +1,26 @@
+{
+ "flow__strategy_alt2": {
+  "title": "Trend after a volume shock",
+  "how": "It follows a coin's trend for a short time after a volume shock. The exact rule is kept private.",
+  "why": "A volume spike marks news or forced flow, and the move that follows tends to keep going while slower money catches up. It made money in each unseen year (2024 +77%, 2025 +6%, 2026 +32%) while BTC fell 48% in 2026. Its 2020-23 Calmar of 3.3 shrank to 1.3."
+ },
+ "zoo__strategy_alt1": {
+  "title": "Eight classic indicators voting",
+  "how": "Eight textbook indicators vote long or short on each coin: Ichimoku and Keltner channels on daily and 4-hour candles, a daily Bollinger breakout, a 4-hour moving-average filter, daily WaveTrend and daily Aroon. Each runs at its classic setting and at nearby settings, and the votes are averaged. Shorts count half, size is inverse to volatility, and a position moves only when its target changes by more than 3%.",
+  "why": "When fast and slow indicators agree, a trend is usually real. The eight were picked greedily on 2020-22, so its author expected the biggest shrink of the ZOO entries: Calmar 4.4 on 2020-23 became 1.1."
+ },
+ "ml__strategy_alt2": {
+  "title": "A monotone machine-learning trend model",
+  "how": "One LightGBM model for all six coins predicts the next 3, 7 and 14 days of volatility-scaled return from ten 4-hour features: returns over 3 to 30 days, distance to the 7- and 30-day averages, drawdown from the 30-day high, position in the 7-day range, a volatility ratio and a volume score. Every feature may only push the score up (more trend is never worse). It is refit each quarter on outcomes already known; a coin is held long while its score is positive, sized inverse to volatility, and flat otherwise.",
+  "why": "It was the weakest ML entry on 2020-23 (Calmar 1.4) and the steadiest on the unseen years: worst drop 16%, Calmar 0.85. Being long or flat, it sat out most of the 2026 fall."
+ },
+ "FUND": {
+  "how": "The rule was written before any entry existed: among entries that pass the cost, delay and year filters, take the best 2020-23 Calmar first and skip anything whose daily returns correlate above 0.7 with a sleeve already taken. It chose FLOW's daily-plus-4-hour blend, CROSS's alts-versus-BTC strength, BREAKOUT's volatility-expansion breakouts and CLOCK's night continuation, a quarter of the money each.",
+  "why": "On 2020-23 the mix looked superb (Calmar 5.3). On the unseen years two of its four ideas, CROSS and CLOCK, earned almost nothing, and its worst drop of 35.1% (March to October 2024) missed the -35% gate by 0.1 point."
+ },
+ "LOST": {
+  "title": "What did not survive",
+  "how": "Three ideas that looked strong on 2020-23 failed on the unseen years. CLOCK (US-afternoon moves carried through the Asian night) went from Calmar 2.4 to about 0. CROSS (alts against BTC, relative strength) went from 2.9 to 0.15 and lost 18% in 2026. REVERT (buying 6-10% liquidation flushes in alts) went from 4.0 to 0.4: on 10 October 2025 it was already long when ADA and DOGE fell about half again in one 5-minute bar.",
+  "why": "Every entry shrank: the median went from Calmar 2.5 on 2020-23 to 0.5 on the unseen years. What held up is trend following confirmed by volume or by several indicators."
+ }
+}
