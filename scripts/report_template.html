@@ -97,7 +97,7 @@ button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); o
 .rules li { padding: 10px 0; border-top: 1px solid var(--line); min-width: 0; }
 .rules b { display: block; font-weight: 600; }
 footer.wrap { padding-block: 20px 40px; color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--line); }
-@media (max-width: 520px) { td, th { padding: 8px 8px; } .lede { font-size: 16px; } }
+@media (max-width: 520px) { td, th { padding: 8px 8px; } .lede { font-size: 16px; } td.lab { min-width: 150px; } }
 </style>
 
 <header class="wrap">
@@ -118,7 +118,7 @@ footer.wrap { padding-block: 20px 40px; color: var(--ink-2); font-size: 14px; bo
     <p class="sub">__N_VALID__ of __N_ENTRIES__ entries passed every check. Top entry: __WIN_NAME__, Calmar __WIN_CAL__. Opus fund: __FUND_CAGR__ a year, max drawdown __FUND_DD__, Calmar __FUND_CAL__.</p>
     <div class="tablewrap">
       <table class="board">
-        <thead><tr><th>#</th><th>Strategy</th><th class="n">Return a year</th><th class="n">Max drawdown</th><th class="n">Calmar</th><th>-35% gate</th><th class="n">Trades a week</th><th class="n">Calmar 2020-23</th><th class="n">Total</th></tr></thead>
+        <thead><tr><th>#</th><th>Strategy</th><th class="n">Calmar</th><th class="n">Return a year</th><th class="n">Max drawdown</th><th>-35% gate</th><th class="n">Trades a week</th><th class="n">Calmar 2020-23</th><th class="n">Total</th></tr></thead>
         <tbody>
 __ROWS__
         </tbody>
