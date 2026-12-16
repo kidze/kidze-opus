@@ -87,7 +87,7 @@ def nav_metrics(nav: pd.Series) -> dict:
     under = (dd < 0).to_numpy()
     longest = 0.0
     if under.any():
-        t = nav.index.asi8
+        t = nav.index.as_unit("ns").asi8  # the index unit can be us (pandas 3); the day divisor below is in ns
         u = np.concatenate(([False], under, [False])).astype(np.int8)
         st = np.flatnonzero(np.diff(u) == 1)
         en = np.flatnonzero(np.diff(u) == -1)
