@@ -1,0 +1,32 @@
+{
+ "trend__strategy_alt1": {
+  "title": "Trend on four clocks, long and short",
+  "how": "Each coin is scored on 4h, 6h, 8h and 12h candles: is the price above or below its 10, 20 and 40-day averages? The votes are averaged; above means long, below means short. Alt longs also need BTC trending up, and shorts are skipped while a coin's funding is near zero or negative. Each coin is sized by its 20-day volatility and the book is re-set once a day.",
+  "why": "Crypto trends run for weeks because most traders react late. In a year when BTC fell 51%, it made money on both sides, mostly in June, August, November and December, and lost in March, April and July."
+ },
+ "xsec__strategy_alt1": {
+  "title": "Strongest two long, weakest two short",
+  "how": "Every 8 hours the six coins are ranked on 7 to 30-day momentum plus cheap funding. It holds the top two long and the bottom two short, with a small tilt toward each coin's own trend. Three daily books are averaged.",
+  "why": "Market neutral, so it does not need the market to rise. Its edge was much smaller this year than in 2024-25."
+ },
+ "macro__strategy_alt2": {
+  "title": "BTC and ETH only when the macro lights are green",
+  "how": "Long or flat BTC and ETH. A coin is held while it trades above its 30 to 60-day averages, scaled by a risk-on score: Nasdaq trending up, VIX falling, stablecoin supply growing, BTC MVRV rising.",
+  "why": "Long-only, so in a falling year it mostly sat out. It kept losses small but made little."
+ },
+ "FUND": {
+  "how": "Six sleeves picked by the pre-set rule on 2020-25 data: XSEC halves, MACRO risk-on trend, TREND symmetric, CARRY trend, ADAPT ensemble and SWING Coinbase premium. Only the trend sleeve (+49% on its budget) and the Coinbase-premium sleeve (+17%) made real money; the machine-learning ensemble lost 28%.",
+  "why": "The rule favoured what worked best in 2024-25. That did not carry into a crash year, so the fund made +5.8% with a 16% drawdown."
+ },
+ "NOTE": {
+  "title": "What both rounds agree on",
+  "how": "Trend following with shorts won both tournaments. Round 1's flow-shock-trend-F, built on data to 2023, made +31.5% a year on these same 12 months with an 18.3% drawdown, and +35.7% a year over all three years it never saw (worst drawdown 28.4%). Round 2's best entry tied it this year; the two move together (daily correlation 0.8).",
+  "why": "A winner picked after the fact is flattered by luck. The same family winning two separate rounds is the stronger evidence."
+ },
+ "LOST": {
+  "title": "What did not carry over",
+  "how": "Cross-coin carry, the Coinbase premium, macro timing and machine learning all looked best in 2024-25 and went flat or lost in the last 12 months. The highest 2024-25 score (XSEC halves, Calmar 5.0) made -0.9%.",
+  "why": "Two good recent years were not a reliable guide to a crash year."
+ },
+ "PICK_R1": "r1:flow__strategy_alt2"
+}
