@@ -1,0 +1,271 @@
+<title>Kidze Opus Tournament</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column; the unseen-years leaderboard is the hero, then the growth chart, the year grid, how the leaders trade, the rules. */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --ink: #0c1424; --ink-2: #364257; --line: #d6dce6; --line-2: #b9c2d0;
+  --accent: #1b56c4; --pos: #2a78d6; --neg: #e34948; --s-fund: #2a78d6; --s-entry: #eb6834; --s-bench: #6b7686;
+  --gold-bg: #f1dfa6; --gold-ink: #3f2f00; --tint: #e8eefa; --good-bg: #dcf1dc; --good-ink: #0a4d0a; --bad-bg: #fadcdc; --bad-ink: #7d1414;
+  --band: #eef1f6;
+  --f-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0e15; --surface: #121924; --ink: #eef2f8; --ink-2: #c3ccd9; --line: #263142; --line-2: #3a465a;
+    --accent: #7aa8ff; --pos: #3987e5; --neg: #e66767; --s-fund: #3987e5; --s-entry: #d95926; --s-bench: #9aa4b3;
+    --gold-bg: #4d3d0c; --gold-ink: #fbe7a8; --tint: #17233a; --good-bg: #143a14; --good-ink: #b9f0b9; --bad-bg: #4a1717; --bad-ink: #ffd0d0;
+    --band: #161e2b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a0e15; --surface: #121924; --ink: #eef2f8; --ink-2: #c3ccd9; --line: #263142; --line-2: #3a465a;
+  --accent: #7aa8ff; --pos: #3987e5; --neg: #e66767; --s-fund: #3987e5; --s-entry: #d95926; --s-bench: #9aa4b3;
+  --gold-bg: #4d3d0c; --gold-ink: #fbe7a8; --tint: #17233a; --good-bg: #143a14; --good-ink: #b9f0b9; --bad-bg: #4a1717; --bad-ink: #ffd0d0;
+  --band: #161e2b; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--f-body); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.wrap { padding-block: 40px 8px; }
+.eyebrow { font: 500 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 14px; }
+h1 { font: 700 clamp(40px, 7vw, 72px)/0.95 var(--f-display); letter-spacing: .01em; margin: 0 0 14px; text-transform: uppercase; text-wrap: balance; }
+h2 { font: 700 28px/1.1 var(--f-display); text-transform: uppercase; letter-spacing: .02em; margin: 0 0 6px; text-wrap: balance; }
+h3 { font: 600 18px/1.3 var(--f-body); margin: 0 0 6px; }
+.lede { font-size: 18px; max-width: 68ch; margin: 0 0 22px; color: var(--ink); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 0; }
+.facts div { background: var(--surface); padding: 12px 14px; min-width: 0; }
+.facts dt { font: 500 11px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 6px; }
+.facts dd { margin: 0; font-weight: 500; }
+main.wrap { display: grid; gap: 44px; padding-block: 36px 24px; }
+section { min-width: 0; }
+.sub { color: var(--ink-2); margin: 0 0 16px; max-width: 72ch; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th { font: 500 11px/1.25 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line-2); white-space: nowrap; background: var(--surface); }
+th.n, td.n { text-align: right; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+td.n { font: 400 14px/1.2 var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.cal { font-weight: 500; font-size: 15px; }
+td.dim { color: var(--ink-2); }
+td.lab { min-width: 220px; }
+.nm { display: block; font-weight: 600; }
+.who { display: block; font-size: 12.5px; color: var(--ink-2); }
+.place { display: inline-grid; place-items: center; width: 30px; height: 30px; font: 700 18px/1 var(--f-display); border: 1px solid var(--line-2); }
+.place.first { background: var(--gold-bg); color: var(--gold-ink); border-color: transparent; }
+.place.fund { background: var(--accent); color: var(--surface); border-color: transparent; }
+.place.bench { color: var(--ink-2); }
+.row-fund td { background: var(--tint); }
+.row-bench .nm { font-weight: 500; font-style: italic; }
+.pill { display: inline-block; font: 500 11px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; }
+.pill.good { background: var(--good-bg); color: var(--good-ink); }
+.pill.bad { background: var(--bad-bg); color: var(--bad-ink); }
+.note { color: var(--ink-2); font-size: 14px; margin: 10px 0 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 0 0 12px; }
+.seg { display: inline-flex; border: 1px solid var(--line-2); }
+.seg button { font: 500 13px/1 var(--f-body); color: var(--ink); background: var(--surface); border: 0; padding: 9px 14px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line-2); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+select { font: 500 13px/1 var(--f-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); padding: 8px 10px; max-width: 100%; }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink); margin: 0 0 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { display: inline-block; width: 18px; height: 2px; }
+.chart { position: relative; background: var(--surface); border: 1px solid var(--line); }
+.chart svg { display: block; width: 100%; height: auto; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line-2); padding: 8px 10px; font-size: 12.5px; min-width: 170px; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.tip .d { font: 500 11px/1.4 var(--f-mono); color: var(--ink-2); margin-bottom: 4px; }
+.tip .r { display: grid; grid-template-columns: 14px auto 1fr; gap: 8px; align-items: center; }
+.tip .r b { font: 500 13px/1.5 var(--f-mono); }
+.tip .r i { width: 14px; height: 2px; display: block; }
+.tip .r span { color: var(--ink-2); }
+.heat td.hc { text-align: right; font: 400 13px/1.2 var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; background: color-mix(in oklab, var(--c) var(--m), var(--surface)); color: var(--ink); }
+.heat th.devy { background: var(--band); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.heat th small { font-size: 10px; letter-spacing: .06em; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); padding: 18px; min-width: 0; }
+.card p { margin: 0 0 10px; }
+.card .meta { font: 400 12.5px/1.5 var(--f-mono); color: var(--ink-2); }
+.card .why { color: var(--ink-2); font-size: 14px; margin: 0; }
+.fundcard { background: var(--tint); }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 32px; padding: 0; margin: 0; list-style: none; }
+.rules li { padding: 10px 0; border-top: 1px solid var(--line); min-width: 0; }
+.rules b { display: block; font-weight: 600; }
+footer.wrap { padding-block: 20px 40px; color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--line); }
+@media (max-width: 520px) { td, th { padding: 8px 8px; } .lede { font-size: 16px; } }
+</style>
+
+<header class="wrap">
+  <p class="eyebrow">kidze-opus &middot; crypto strategy tournament</p>
+  <h1>Kidze Opus Tournament</h1>
+  <p class="lede">Eight AI contestants built trading strategies on 5-minute perpetual candles up to the end of 2023. Every entry was frozen, sized on the old years, and then scored once on years none of them had seen: __H__ to __T__ UTC.</p>
+  <dl class="facts">
+    <div><dt>Coins</dt><dd>BTC, ETH, SOL, XRP, ADA, DOGE</dd></div>
+    <div><dt>Costs</dt><dd>10 bps per fill + every funding payment</dd></div>
+    <div><dt>Size</dt><dd>Each entry set to a 20% drawdown on 2020-23</dd></div>
+    <div><dt>Ranking</dt><dd>Calmar on the unseen years</dd></div>
+  </dl>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="h-board">
+    <h2 id="h-board">Unseen years leaderboard</h2>
+    <p class="sub">__N_VALID__ of __N_ENTRIES__ entries passed every check. Top entry: __WIN_NAME__, Calmar __WIN_CAL__. Opus fund: __FUND_CAGR__ a year, max drawdown __FUND_DD__, Calmar __FUND_CAL__.</p>
+    <div class="tablewrap">
+      <table class="board">
+        <thead><tr><th>#</th><th>Strategy</th><th class="n">Return a year</th><th class="n">Max drawdown</th><th class="n">Calmar</th><th>-35% gate</th><th class="n">Trades a week</th><th class="n">Calmar 2020-23</th><th class="n">Total</th></tr></thead>
+        <tbody>
+__ROWS__
+        </tbody>
+      </table>
+    </div>
+    __DQ__
+  </section>
+
+  <section aria-labelledby="h-growth">
+    <h2 id="h-growth">Growth of the account</h2>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Period">
+        <button type="button" id="v-hold" aria-pressed="true">Unseen years</button>
+        <button type="button" id="v-cont" aria-pressed="false">2020 to now</button>
+      </div>
+      <label for="pick" class="sr">Entry</label>
+      <select id="pick"></select>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="chart" id="chart"><svg id="svg" role="img" aria-label="Account growth"></svg><div class="tip" id="tip" hidden></div></div>
+  </section>
+
+  <section aria-labelledby="h-years">
+    <h2 id="h-years">Year by year</h2>
+    <div class="tablewrap">
+      <table class="heat">
+        <thead><tr><th>Strategy</th>__YEARHEAD__</tr></thead>
+        <tbody>
+__YEARROWS__
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-how">
+    <h2 id="h-how">How the leaders trade</h2>
+    <div class="cards">
+__CARDS__
+    </div>
+  </section>
+
+  <section aria-labelledby="h-rules">
+    <h2 id="h-rules">Rules and proofs</h2>
+    <ul class="rules">
+      <li><b>Same deal as the video</b>Contestants only ever saw bars before __H__. The holdout was copied in after the picks were committed and was read once.</li>
+      <li><b>One account, marked every 5 minutes</b>Weights are decided at a bar close and filled at that close. Drawdown counts open positions and the start capital.</li>
+      <li><b>Costs on every trade</b>10 bps of traded value per fill and every Binance funding payment on the position held. A 20 bps stress and fills 5 minutes late are shown too.</li>
+      <li><b>Money formula proven</b>13 hand-worked accounts, 300 random accounts against a second calculator, and an independent reviewer that rebuilt the engine from the rules.</li>
+      <li><b>Look-ahead checked</b>Every entry was rerun with its future deleted, randomized, tripled and cut to a third after many past bars, including every change of position. Its weights could not move.</li>
+      <li><b>One more proof at the unseal</b>2020-23 weights recomputed with the unseen years present had to equal the frozen ones exactly.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">__DOLLARS__</footer>
+
+<script>
+const DATA = __DATA__;
+(function () {
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const svg = document.getElementById('svg'), tip = document.getElementById('tip'), chart = document.getElementById('chart');
+  const pick = document.getElementById('pick'), legend = document.getElementById('legend');
+  let view = 'hold', sel = DATA.winner;
+  DATA.entries.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = DATA.labels[t]; if (t === sel) o.selected = true; pick.appendChild(o); });
+  const fmt = g => { const p = (g - 1) * 100; return (p >= 0 ? '+' : '') + (Math.abs(p) >= 100 ? p.toFixed(0) : p.toFixed(1)) + '%'; };
+  const fmtTick = g => { const p = Math.round((g - 1) * 100); return p === 0 ? '0%' : (p > 0 ? '+' : '') + p + '%'; };
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+  function seriesList() {
+    return [
+      { key: 'FUND', color: css('--s-fund'), label: DATA.labels.FUND },
+      { key: sel, color: css('--s-entry'), label: DATA.labels[sel] },
+      { key: 'BTC buy & hold', color: css('--s-bench'), label: 'BTC buy & hold', dash: true },
+    ];
+  }
+  function draw() {
+    const D = view === 'hold' ? DATA.hold : DATA.cont;
+    const S = seriesList();
+    legend.replaceChildren();
+    S.forEach(s => { const sp = document.createElement('span'); const i = document.createElement('i'); i.style.background = s.color; sp.appendChild(i); sp.appendChild(document.createTextNode(s.label)); legend.appendChild(sp); });
+    const W = Math.max(320, chart.clientWidth), Hh = Math.round(Math.min(460, Math.max(280, W * 0.46)));
+    const m = { l: 58, r: W < 520 ? 12 : 120, t: 16, b: 34 };
+    svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`); svg.replaceChildren();
+    const n = D.dates.length, t0 = Date.parse(D.dates[0]), t1 = Date.parse(D.dates[n - 1]);
+    let lo = Infinity, hi = -Infinity;
+    S.forEach(s => (D.s[s.key] || []).forEach(v => { if (v != null && v > 0) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }));
+    lo = Math.min(lo, 1) * 0.92; hi = Math.max(hi, 1) * 1.08;
+    const X = d => m.l + (Date.parse(d) - t0) / (t1 - t0) * (W - m.l - m.r);
+    const Y = v => m.t + (Math.log(hi) - Math.log(v)) / (Math.log(hi) - Math.log(lo)) * (Hh - m.t - m.b);
+    const ink2 = css('--ink-2'), line = css('--line');
+    if (view === 'cont' && DATA.H > D.dates[0]) {
+      const xh = X(DATA.H);
+      el('rect', { x: m.l, y: m.t, width: xh - m.l, height: Hh - m.t - m.b, fill: css('--band') });
+      const a = el('text', { x: m.l + 8, y: m.t + 16, fill: ink2, 'font-size': 12, 'font-family': css('--f-mono') }); a.textContent = 'built on these years';
+      const b = el('text', { x: xh + 8, y: m.t + 16, fill: ink2, 'font-size': 12, 'font-family': css('--f-mono') }); b.textContent = 'unseen';
+    }
+    const cands = [0.1, 0.2, 0.25, 0.33, 0.5, 0.67, 0.8, 1, 1.25, 1.5, 2, 3, 4, 5, 7, 10, 15, 20, 30, 50, 100, 200, 500];
+    let ticks = cands.filter(v => v >= lo && v <= hi);
+    while (ticks.length > 7) ticks = ticks.filter((_, i) => i % 2 === 0 || ticks[i] === 1);
+    ticks.forEach(v => {
+      el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: v === 1 ? css('--line-2') : line, 'stroke-width': 1 });
+      const t = el('text', { x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end', fill: ink2, 'font-size': 12, 'font-family': css('--f-mono') }); t.textContent = fmtTick(v);
+    });
+    const y0 = new Date(t0).getUTCFullYear(), y1 = new Date(t1).getUTCFullYear();
+    for (let y = y0; y <= y1 + 1; y++) {
+      const d = `${y}-01-01`; if (Date.parse(d) < t0 || Date.parse(d) > t1) continue;
+      const x = X(d); el('line', { x1: x, x2: x, y1: Hh - m.b, y2: Hh - m.b + 5, stroke: css('--line-2') });
+      const t = el('text', { x, y: Hh - m.b + 20, 'text-anchor': 'middle', fill: ink2, 'font-size': 12, 'font-family': css('--f-mono') }); t.textContent = y;
+    }
+    const ends = [];
+    S.forEach(s => {
+      const v = D.s[s.key]; if (!v) return;
+      let p = ''; v.forEach((g, i) => { if (g == null || g <= 0) return; p += (p ? 'L' : 'M') + X(D.dates[i]).toFixed(1) + ' ' + Y(g).toFixed(1); });
+      el('path', { d: p, fill: 'none', stroke: s.color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'stroke-dasharray': s.dash ? '5 4' : 'none' });
+      let li = v.length - 1; while (li > 0 && (v[li] == null)) li--;
+      ends.push({ x: X(D.dates[li]), y: Y(v[li]), s, g: v[li] });
+    });
+    ends.forEach(e => el('circle', { cx: e.x, cy: e.y, r: 4, fill: e.s.color, stroke: css('--surface'), 'stroke-width': 2 }));
+    if (m.r > 60) {
+      const ys = ends.map(e => e.y).sort((a, b) => a - b);
+      const clash = ys.some((y, i) => i && y - ys[i - 1] < 15);
+      if (!clash) ends.forEach(e => { const t = el('text', { x: e.x + 9, y: e.y + 4, fill: css('--ink'), 'font-size': 12.5, 'font-family': css('--f-mono') }); t.textContent = fmt(e.g); });
+    }
+    const cross = el('line', { x1: 0, x2: 0, y1: m.t, y2: Hh - m.b, stroke: css('--line-2'), 'stroke-width': 1, visibility: 'hidden' });
+    const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: Hh - m.t - m.b, fill: 'transparent' });
+    function show(ev) {
+      const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+      const tt = t0 + (px - m.l) / (W - m.l - m.r) * (t1 - t0);
+      let i = 0, best = Infinity; for (let k = 0; k < n; k += 1) { const dd = Math.abs(Date.parse(D.dates[k]) - tt); if (dd < best) { best = dd; i = k; } }
+      const x = X(D.dates[i]); cross.setAttribute('x1', x); cross.setAttribute('x2', x); cross.setAttribute('visibility', 'visible');
+      tip.replaceChildren(); const d = document.createElement('div'); d.className = 'd'; d.textContent = D.dates[i]; tip.appendChild(d);
+      S.forEach(s => { const v = D.s[s.key] && D.s[s.key][i]; if (v == null) return; const row = document.createElement('div'); row.className = 'r';
+        const k = document.createElement('i'); k.style.background = s.color; const b = document.createElement('b'); b.textContent = fmt(v); const sp = document.createElement('span'); sp.textContent = s.label;
+        row.append(k, b, sp); tip.appendChild(row); });
+      tip.hidden = false;
+      const cw = chart.clientWidth, left = x * r.width / W; tip.style.left = Math.min(Math.max(8, left + 12), cw - tip.offsetWidth - 8) + 'px'; tip.style.top = '12px';
+    }
+    hit.addEventListener('pointermove', show); hit.addEventListener('pointerdown', show);
+    hit.addEventListener('pointerleave', () => { tip.hidden = true; cross.setAttribute('visibility', 'hidden'); });
+  }
+  const bh = document.getElementById('v-hold'), bc = document.getElementById('v-cont');
+  bh.addEventListener('click', () => { view = 'hold'; bh.setAttribute('aria-pressed', 'true'); bc.setAttribute('aria-pressed', 'false'); draw(); });
+  bc.addEventListener('click', () => { view = 'cont'; bc.setAttribute('aria-pressed', 'true'); bh.setAttribute('aria-pressed', 'false'); draw(); });
+  pick.addEventListener('change', () => { sel = pick.value; draw(); });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 120); });
+  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  draw();
+})();
+</script>
