@@ -16,3 +16,6 @@ r2/contestants/**/*.npy
 r2/results/weights/
 r2/dry/
 r2/results/weights_r1/
+stress/data/
+stress/sealed/ext_raw/
+stress/results/weights/
