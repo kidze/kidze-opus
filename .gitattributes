@@ -1,0 +1,2 @@
+# byte-exact files: the entries are fingerprinted in picks.json, so git must never rewrite line endings
+* -text
