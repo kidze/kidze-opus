@@ -35,7 +35,7 @@ Calmar = return a year divided by the worst drop.
 | 3 | zoo-top8-breakout | 4.41 | +31.6% | 29.9% | 1.06 |
 | 4 | zoo-ensemble-37-hedged | 2.92 | +23.8% | 25.8% | 0.92 |
 | 5 | ml-trend-mono | 1.37 | +13.8% | 16.2% | 0.85 |
-| 10 | **the mix chosen in advance** (4 entries) | 5.34 | +25.3% | 35.1% | 0.72 |
+| - | **the mix chosen in advance** (4 entries) | 5.34 | +25.3% | 35.1% | 0.72 |
 | - | hold Bitcoin | | -3.4% | 68.7% | -0.05 |
 
 **Round 2, the last 12 months (Bitcoin lost half its value)**
@@ -46,7 +46,7 @@ Calmar = return a year divided by the worst drop.
 | 1 | **trend-mpe-sym** | 3.22 | **+32.0%** | 18.7% | **1.71** |
 | 2 | xsec-momcarry-trendtilt | 2.31 | +9.3% | 9.3% | 1.00 |
 | 3 | trend-mpe-fund | 3.43 | +18.3% | 27.5% | 0.67 |
-| 7 | **the mix chosen in advance** (6 entries) | 4.39 | +5.8% | 16.4% | 0.35 |
+| - | **the mix chosen in advance** (6 entries) | 4.39 | +5.8% | 16.4% | 0.35 |
 | - | hold Bitcoin | | -50.9% | 59.1% | |
 
 All entries: [round 1](results/LEADERBOARD.md), [round 2](r2/results/LEADERBOARD.md), and [all 40 over the last 6, 12 and 18 months](stress/results/WINDOWS.md).
